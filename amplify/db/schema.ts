@@ -1,9 +1,9 @@
-import { pgTable, pgPolicy, text, foreignKey, primaryKey } from "drizzle-orm/pg-core"
+import { pgSchema, pgPolicy, text, foreignKey, primaryKey } from "drizzle-orm/pg-core"
 import { sql } from "drizzle-orm"
 
+const quote = pgSchema("quote")
 
-
-export const authors = pgTable("authors", {
+export const authors = quote.table("authors", {
 	id: text().primaryKey().notNull(),
 	name: text().notNull(),
 	link: text().notNull(),
@@ -13,14 +13,14 @@ export const authors = pgTable("authors", {
 	pgPolicy("read_access_policy", { as: "permissive", for: "select", to: ["public"], using: sql`true` }),
 ]);
 
-export const tags = pgTable("tags", {
+export const tags = quote.table("tags", {
 	id: text().primaryKey().notNull(),
 	name: text().notNull(),
 }, (table) => [
 	pgPolicy("read_access_policy", { as: "permissive", for: "select", to: ["public"], using: sql`true` }),
 ]);
 
-export const quotes = pgTable("quotes", {
+export const quotes = quote.table("quotes", {
 	id: text().primaryKey().notNull(),
 	content: text().notNull(),
 	author: text().notNull(),
@@ -33,7 +33,7 @@ export const quotes = pgTable("quotes", {
 	pgPolicy("read_access_policy", { as: "permissive", for: "select", to: ["public"], using: sql`true` }),
 ]);
 
-export const quotesTags = pgTable("quotes_tags", {
+export const quotesTags = quote.table("quotes_tags", {
 	quoteId: text("quote_id").notNull(),
 	tagId: text("tag_id").notNull(),
 }, (table) => [
